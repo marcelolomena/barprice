@@ -18,6 +18,7 @@ const API_URL = 'https://barprice-api-node.onrender.com/api/products'
 const API_KEY = 'al_val_pmyvfFNkNPLNkDTYtWbEsZIOpceQzsb4'
 const HEADERS = { 'x-api-key': API_KEY, 'Content-Type': 'application/json' }
 const LIST_LIMIT = 10
+const formatPrice = (price) => '$' + Math.round(price).toLocaleString('es-CL')
 
 export default function App() {
   const [mode, setMode] = useState('scan')
@@ -275,7 +276,7 @@ export default function App() {
     <View style={styles.listItem}>
       <Text style={styles.listIndex}>{index + 1}.</Text>
       <Text style={styles.listName} numberOfLines={1}>{item.name}</Text>
-      <Text style={styles.listPrice}>${item.price.toFixed(2)}</Text>
+      <Text style={styles.listPrice}>{formatPrice(item.price)}</Text>
       <TouchableOpacity style={styles.editPriceBtn} onPress={() => openEditPrice(item)}>
         <Text style={styles.editPriceIcon}>✏️</Text>
       </TouchableOpacity>
@@ -291,7 +292,7 @@ export default function App() {
           {success && <Text style={styles.success}>✓ {success}</Text>}
           <Text style={styles.barcodeLabel}>Código: {product.barcode}</Text>
           <Text style={styles.productName}>{product.name}</Text>
-          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+          <Text style={styles.price}>{formatPrice(product.price)}</Text>
           <View style={styles.row}>
             <TouchableOpacity style={[styles.button, styles.buttonSecondary]} onPress={startEdit}>
               <Text style={styles.buttonText}>✏ Editar</Text>
